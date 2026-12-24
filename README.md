@@ -77,9 +77,28 @@ This is a **pattern** detector, not a model. It catches structured PII well, but
 
 Use it as one layer of a privacy programme, not the whole of it. For GDPR/compliance obligations, pair it with proper data-handling controls and review.
 
-## Pairs with
 
-Part of DM WebSoft's production-safety suite: [GroundRAG](https://github.com/DM-WebSoft-LLP/groundrag), [Quarantyne](https://github.com/DM-WebSoft-LLP/quarantyne), [MCP Shield](https://github.com/DM-WebSoft-LLP/mcp-shield) and [lmbrake](https://github.com/DM-WebSoft-LLP/lmbrake).
+## The suite
+
+Part of DM WebSoft's **production-safety pods for AI**:
+
+| Pod | What it does |
+|---|---|
+| 📌 [GroundRAG](https://github.com/DM-WebSoft-LLP/groundrag) | Grounded, cited RAG that refuses when the answer is not in your documents |
+| 🛡️ [Quarantyne](https://github.com/DM-WebSoft-LLP/quarantyne) | A prompt-injection firewall for untrusted content |
+| 🧾 [MCP Shield](https://github.com/DM-WebSoft-LLP/mcp-shield) | A governance gateway for MCP servers |
+| ⚡ [lmbrake](https://github.com/DM-WebSoft-LLP/lmbrake) | A semantic cache that cuts LLM cost and latency |
+| 🔒 [piiguard](https://github.com/DM-WebSoft-LLP/piiguard) | Detect and redact PII before it reaches an LLM |
+
+## Using piiguard in your project? Add the badge
+
+Paste this into your README so others can find it:
+
+```markdown
+[![PII-safe with piiguard](https://img.shields.io/badge/PII--safe%20with-piiguard-6c7bff)](https://github.com/DM-WebSoft-LLP/piiguard)
+```
+
+[![PII-safe with piiguard](https://img.shields.io/badge/PII--safe%20with-piiguard-6c7bff)](https://github.com/DM-WebSoft-LLP/piiguard)
 
 ## Built by DM WebSoft
 
