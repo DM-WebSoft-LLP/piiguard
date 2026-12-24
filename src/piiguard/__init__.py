@@ -12,7 +12,7 @@ from .eval import EvalCase, EvalReport, evaluate
 from .scrub import HASH, MASK, REDACT, TOKEN, Scrubber
 from .types import Finding, Result
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "HASH",

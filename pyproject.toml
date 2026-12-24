@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "piiguard"
-version = "0.1.0"
+version = "0.2.0"
 description = "Detect and redact PII (emails, phones, cards, SSNs, keys) before text reaches an LLM or your logs. Luhn-validated cards, reversible tokenization, zero-key, zero-dependency, with a detection eval."
 readme = "README.md"
 requires-python = ">=3.9"

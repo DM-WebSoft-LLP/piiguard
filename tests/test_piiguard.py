@@ -58,3 +58,14 @@ def test_eval_strong():
     r = evaluate(Scrubber(), EVAL_CASES)
     assert r.detection_rate == 1.0
     assert r.false_positive_rate == 0.0
+
+
+def test_mac_address():
+    res = Scrubber().scrub("device at 01:23:45:67:89:AB on the lan")
+    assert res.counts.get("MAC_ADDRESS") == 1
+
+
+def test_custom_pattern():
+    s = Scrubber(extra=[("EMPLOYEE_ID", r"EMP\d{6}")])
+    res = s.scrub("ticket from EMP004512 today")
+    assert "[EMPLOYEE_ID]" in res.text

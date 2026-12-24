@@ -9,7 +9,7 @@
 from __future__ import annotations
 
 import hashlib
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 from .detect import detect
 from .types import Finding, Result
@@ -45,13 +45,15 @@ class Scrubber:
     'mail me at [EMAIL]'
     """
 
-    def __init__(self, mode: str = REDACT, types: Optional[List[str]] = None) -> None:
+    def __init__(self, mode: str = REDACT, types: Optional[List[str]] = None,
+                 extra: Optional[List[Tuple[str, str]]] = None) -> None:
         self.mode = mode
         self.types = types
+        self.extra = extra   # custom (TYPE, regex) patterns, e.g. ("EMPLOYEE_ID", r"EMP\d{6}")
 
     def scrub(self, text: str, mode: Optional[str] = None) -> Result:
         mode = mode or self.mode
-        findings = detect(text, self.types)
+        findings = detect(text, self.types, self.extra)
         mapping: Dict[str, str] = {}
         token_for: Dict[str, str] = {}   # original value -> token (stable within a call)
         counter: Dict[str, int] = {}

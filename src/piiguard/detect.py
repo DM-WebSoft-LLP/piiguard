@@ -20,6 +20,7 @@ _API_KEY = (
     r"\b(?:sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}"
     r"|xox[baprs]-[A-Za-z0-9-]{10,})\b"
 )
+_MAC = r"\b(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\b"
 _PHONE = (
     r"(?<!\w)(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)[\s.-]?|\d{2,4}[\s.-])"
     r"\d{2,4}[\s.-]\d{2,4}(?:[\s.-]\d{2,4})?(?!\w)"
@@ -60,21 +61,27 @@ _DETECTORS: List[Tuple[str, Callable[[str], List[Tuple[int, int, str]]]]] = [
     ("IBAN", _simple(_IBAN)),
     ("CREDIT_CARD", _cards),
     ("SSN", _simple(_SSN)),
+    ("MAC_ADDRESS", _simple(_MAC)),
     ("IP", _simple(_IP)),
     ("PHONE", _simple(_PHONE)),
 ]
 
 
-def detect(text: str, types: Optional[List[str]] = None) -> List[Finding]:
+def detect(text: str, types: Optional[List[str]] = None,
+           extra: Optional[List[Tuple[str, str]]] = None) -> List[Finding]:
+    detectors = list(_DETECTORS)
+    if extra:
+        detectors += [(name, _simple(pat)) for name, pat in extra]
+
     raw: List[Finding] = []
-    for name, fn in _DETECTORS:
+    for name, fn in detectors:
         if types is not None and name not in types:
             continue
         for start, end, value in fn(text):
             raw.append(Finding(name, start, end, value))
 
     # Resolve overlaps: keep the earliest-priority, then leftmost, longest.
-    priority = {name: i for i, (name, _) in enumerate(_DETECTORS)}
+    priority = {name: i for i, (name, _) in enumerate(detectors)}
     raw.sort(key=lambda f: (f.start, priority[f.type], -(f.end - f.start)))
     kept: List[Finding] = []
     for f in sorted(raw, key=lambda f: (priority[f.type], f.start)):

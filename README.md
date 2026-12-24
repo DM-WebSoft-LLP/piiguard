@@ -10,7 +10,7 @@
 
 **Scrub PII before it reaches an LLM or your logs.** Every prompt you send to a model, and every trace you log, can carry a customer's email, phone, card or SSN off to a third party and into retention you do not control. piiguard finds that PII and takes it out, with a mode for every need, and it can put it back after the model answers so the model never sees the real values.
 
-- 🔍 **Detects the types that matter** - emails, phone numbers, **Luhn-validated** credit cards (so random digit runs are not false-flagged), SSNs, IP addresses, IBANs and API keys.
+- 🔍 **Detects the types that matter** - emails, phone numbers, **Luhn-validated** credit cards (so random digit runs are not false-flagged), SSNs, IP and MAC addresses, IBANs and API keys, plus **your own patterns** (`extra=[("EMPLOYEE_ID", r"EMP\d{6}")]`).
 - 🎭 **Four strategies** - `redact` (gone), `mask` (shape kept, value hidden), `token` (reversible), `hash` (stable pseudonym).
 - 🔁 **Round-trip** - scrub to tokens, send to the LLM, then `restore()` the real values in its reply. The model never sees the PII.
 - 📊 **Built-in detection eval** - detection rate and false-positive rate on a labeled set, so the coverage is measured, not assumed.
