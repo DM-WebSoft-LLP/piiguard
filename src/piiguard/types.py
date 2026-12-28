@@ -30,3 +30,15 @@ class Result:
         for f in self.findings:
             out[f.type] = out.get(f.type, 0) + 1
         return out
+
+    def to_dict(self) -> dict:
+        """A JSON-serializable view. Only finding types and spans are included,
+        never the raw matched values or the token mapping, so nothing leaks."""
+        return {
+            "text": self.text,
+            "clean": self.clean,
+            "counts": self.counts,
+            "findings": [
+                {"type": f.type, "start": f.start, "end": f.end} for f in self.findings
+            ],
+        }

@@ -69,3 +69,14 @@ def test_custom_pattern():
     s = Scrubber(extra=[("EMPLOYEE_ID", r"EMP\d{6}")])
     res = s.scrub("ticket from EMP004512 today")
     assert "[EMPLOYEE_ID]" in res.text
+
+
+def test_result_to_dict_privacy_safe():
+    import json
+
+    res = Scrubber(mode="token").scrub("email a@b.com and ssn 123-45-6789")
+    d = res.to_dict()
+    assert d["counts"]["EMAIL"] == 1 and d["counts"]["SSN"] == 1
+    # raw values and mapping must not be present
+    assert "a@b.com" not in json.dumps(d)
+    assert "123-45-6789" not in json.dumps(d)
